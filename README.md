@@ -1,21 +1,14 @@
 <div align="center">
 
-  <!-- Animated Jarvis-Style Dot-Matrix Rotating Head -->
   <img src="./jarvis-head.svg" alt="JARVIS Dot Matrix Head" width="280" />
 
   <h1>Hi, I'm Harshit (<code>@HACKAERXWHITE</code>) 👋</h1>
   <p><b>Student Developer • Telegram Bot Architect • API Builder • Cybersecurity & Python Enthusiast</b></p>
 
   <p>
-    <a href="https://netlify.app">
-      <img src="https://shields.io" alt="Portfolio" />
-    </a>
-    <a href="https://t.me">
-      <img src="https://shields.io" alt="Telegram" />
-    </a>
-    <a href="https://instagram.com">
-      <img src="https://shields.io" alt="Instagram" />
-    </a>
+    <a href="https://netlify.app"><b>🌐 Portfolio</b></a> •
+    <a href="https://t.me"><b>✈️ Telegram (@HACKAERXWHITE)</b></a> •
+    <a href="https://instagram.com"><b>📸 Instagram</b></a>
   </p>
 
 </div>
@@ -45,11 +38,7 @@
 ---
 
 ### 🛠️ Tech Stack & Learning
-![Python](https://shields.io)
-![Telegram API](https://shields.io)
-![REST APIs](https://shields.io)
-![Cybersecurity](https://shields.io)
-![HTML/CSS/JS](https://shields.io)
+`Python` • `Telegram Bot API` • `REST APIs` • `Cybersecurity` • `HTML / CSS / JS`
 
 <div align="center">
   <sub><i>Note: All tools, bots, and APIs are built strictly for educational and development purposes.</i></sub>
