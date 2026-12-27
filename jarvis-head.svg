@@ -1,83 +1,96 @@
 <svg xmlns="http://w3.org" viewBox="0 0 400 400" width="320" height="320">
   <defs>
-    <radialGradient id="bgGlow" cx="50%" cy="50%" r="50%">
-      <stop offset="0%" stop-color="#00f3ff" stop-opacity="0.18"/>
-      <stop offset="70%" stop-color="#0066ff" stop-opacity="0.05"/>
+    <radialGradient id="jarvisGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#00f3ff" stop-opacity="0.25"/>
+      <stop offset="65%" stop-color="#0077ff" stop-opacity="0.06"/>
       <stop offset="100%" stop-color="#0d1117" stop-opacity="0"/>
     </radialGradient>
-    <filter id="neon" x="-20%" y="-20%" width="140%" height="140%">
-      <feGaussianBlur stdDeviation="2.5" result="blur"/>
-      <feMerge>
-        <feMergeNode in="blur"/>
-        <feMergeNode in="SourceGraphic"/>
-      </feMerge>
-    </filter>
   </defs>
 
-  <!-- Background -->
-  <rect width="400" height="400" rx="20" fill="#0d1117"/>
-  <circle cx="200" cy="200" r="185" fill="url(#bgGlow)"/>
+  <!-- Dark Cyberpunk Canvas -->
+  <rect width="400" height="400" rx="24" fill="#0d1117"/>
+  <circle cx="200" cy="200" r="185" fill="url(#jarvisGlow)"/>
 
   <!-- Outer Rotating HUD Rings -->
-  <g stroke="#00f3ff" fill="none" opacity="0.65">
-    <circle cx="200" cy="200" r="170" stroke-width="1.5" stroke-dasharray="18 8 4 8">
-      <animateTransform attributeName="transform" type="rotate" from="0 200 200" to="360 200 200" dur="18s" repeatCount="indefinite"/>
+  <g fill="none">
+    <circle cx="200" cy="200" r="172" stroke="#00f3ff" stroke-width="1.5" stroke-dasharray="14 8 3 8" opacity="0.7">
+      <animateTransform attributeName="transform" type="rotate" from="0 200 200" to="360 200 200" dur="20s" repeatCount="indefinite"/>
     </circle>
-    <circle cx="200" cy="200" r="154" stroke-width="2" stroke-dasharray="40 20 10 20" stroke="#0088ff">
-      <animateTransform attributeName="transform" type="rotate" from="360 200 200" to="0 200 200" dur="12s" repeatCount="indefinite"/>
+    <circle cx="200" cy="200" r="158" stroke="#0088ff" stroke-width="2.5" stroke-dasharray="45 18 8 18" opacity="0.6">
+      <animateTransform attributeName="transform" type="rotate" from="360 200 200" to="0 200 200" dur="14s" repeatCount="indefinite"/>
     </circle>
-    <circle cx="200" cy="200" r="138" stroke-width="1" stroke-dasharray="3 6">
-      <animateTransform attributeName="transform" type="rotate" from="0 200 200" to="360 200 200" dur="25s" repeatCount="indefinite"/>
+    <circle cx="200" cy="200" r="144" stroke="#00f3ff" stroke-width="2" stroke-dasharray="2 8" opacity="0.85">
+      <animateTransform attributeName="transform" type="rotate" from="0 200 200" to="360 200 200" dur="30s" repeatCount="indefinite"/>
     </circle>
   </g>
 
-  <!-- Dot-Matrix Wireframe Head -->
-  <g filter="url(#neon)" fill="#00f3ff">
-    <!-- Latitude Rings of Dots -->
-    <ellipse cx="200" cy="105" rx="34" ry="8" fill="none" stroke="#00f3ff" stroke-width="2" stroke-dasharray="2 6"/>
-    <ellipse cx="200" cy="125" rx="52" ry="12" fill="none" stroke="#00f3ff" stroke-width="2.2" stroke-dasharray="2 7"/>
-    <ellipse cx="200" cy="150" rx="60" ry="14" fill="none" stroke="#00f3ff" stroke-width="2.5" stroke-dasharray="2 7"/>
-    <ellipse cx="200" cy="178" rx="58" ry="14" fill="none" stroke="#00f3ff" stroke-width="2.5" stroke-dasharray="2 7"/>
-    <ellipse cx="200" cy="206" rx="50" ry="12" fill="none" stroke="#00f3ff" stroke-width="2.2" stroke-dasharray="2 7"/>
-    <ellipse cx="200" cy="234" rx="42" ry="10" fill="none" stroke="#00f3ff" stroke-width="2" stroke-dasharray="2 6"/>
-    <ellipse cx="200" cy="260" rx="26" ry="7" fill="none" stroke="#00f3ff" stroke-width="2" stroke-dasharray="2 5"/>
-    <ellipse cx="200" cy="288" rx="32" ry="8" fill="none" stroke="#0088ff" stroke-width="2" stroke-dasharray="2 6"/>
+  <!-- Stationary 3D Dot-Matrix Horizontal Contours (Cranium to Neck) -->
+  <g fill="none" stroke-linecap="round">
+    <!-- Top Crown -->
+    <ellipse cx="200" cy="96" rx="24" ry="6" stroke="#00f3ff" stroke-width="2.5" stroke-dasharray="1 7" opacity="0.7"/>
+    <ellipse cx="200" cy="110" rx="42" ry="10" stroke="#00f3ff" stroke-width="2.8" stroke-dasharray="1 8" opacity="0.8"/>
+    <!-- Forehead -->
+    <ellipse cx="200" cy="128" rx="54" ry="13" stroke="#00f3ff" stroke-width="3" stroke-dasharray="1 8" opacity="0.9"/>
+    <!-- Brow Ridge -->
+    <ellipse cx="200" cy="148" rx="60" ry="14" stroke="#00f3ff" stroke-width="3.2" stroke-dasharray="1 8"/>
+    <!-- Eye Socket Level -->
+    <ellipse cx="200" cy="170" rx="60" ry="14" stroke="#00f3ff" stroke-width="3.2" stroke-dasharray="1 8"/>
+    <!-- Cheekbones -->
+    <ellipse cx="200" cy="192" rx="55" ry="13" stroke="#00f3ff" stroke-width="3" stroke-dasharray="1 8" opacity="0.95"/>
+    <!-- Mid-Face / Nose Base -->
+    <ellipse cx="200" cy="214" rx="47" ry="11" stroke="#00f3ff" stroke-width="2.8" stroke-dasharray="1 8" opacity="0.9"/>
+    <!-- Mouth / Jawline -->
+    <ellipse cx="200" cy="236" rx="38" ry="9" stroke="#00f3ff" stroke-width="2.6" stroke-dasharray="1 7" opacity="0.85"/>
+    <!-- Chin -->
+    <ellipse cx="200" cy="256" rx="24" ry="6" stroke="#00f3ff" stroke-width="2.5" stroke-dasharray="1 6" opacity="0.8"/>
+    <!-- Neck Base -->
+    <ellipse cx="200" cy="282" rx="30" ry="7" stroke="#0088ff" stroke-width="2.5" stroke-dasharray="1 7" opacity="0.75"/>
+    <ellipse cx="200" cy="298" rx="36" ry="8" stroke="#0088ff" stroke-width="2.5" stroke-dasharray="1 7" opacity="0.6"/>
+  </g>
 
-    <!-- Rotating Vertical Meridians & Facial Features -->
+  <!-- 3D Rotating Vertical Dot Meridians & Holographic Face -->
+  <g>
+    <animateTransform attributeName="transform" type="translate" values="200 0; 200 0; 200 0; 200 0; 200 0" dur="6s" repeatCount="indefinite"/>
     <g>
-      <animateTransform attributeName="transform" type="translate" values="0 0; 170 0; 400 0; 230 0; 0 0" keyTimes="0; 0.25; 0.5; 0.75; 1" dur="6s" repeatCount="indefinite"/>
-      <animateTransform attributeName="transform" type="scale" values="1 1; 0.15 1; -1 1; -0.15 1; 1 1" keyTimes="0; 0.25; 0.5; 0.75; 1" dur="6s" repeatCount="indefinite" additive="sum"/>
+      <animateTransform attributeName="transform" type="scale" values="1 1; 0.08 1; -1 1; -0.08 1; 1 1" keyTimes="0; 0.25; 0.5; 0.75; 1" dur="6s" repeatCount="indefinite"/>
 
-      <path d="M 200 95 C 245 100, 262 150, 256 205 C 250 245, 225 270, 200 272 C 175 270, 150 245, 144 205 C 138 150, 155 100, 200 95 Z" fill="none" stroke="#00f3ff" stroke-width="2.5" stroke-dasharray="2 7"/>
-      <path d="M 200 95 C 225 102, 235 150, 230 205 C 225 245, 212 270, 200 272 C 188 270, 175 245, 170 205 C 165 150, 175 102, 200 95 Z" fill="none" stroke="#00f3ff" stroke-width="2" stroke-dasharray="2 7"/>
-      <line x1="200" y1="95" x2="200" y2="295" stroke="#00f3ff" stroke-width="2" stroke-dasharray="2 6"/>
+      <!-- Outer Head Dot Silhouette -->
+      <path d="M 0 -110 C 44 -105, 62 -55, 56 0 C 50 40, 26 62, 0 65 C -26 62, -50 40, -56 0 C -62 -55, -44 -105, 0 -110 Z" transform="translate(0, 195)" fill="none" stroke="#00f3ff" stroke-width="3" stroke-dasharray="1 8" stroke-linecap="round"/>
 
-      <!-- Glowing Eyes -->
-      <circle cx="178" cy="175" r="4" fill="#ffffff"/>
-      <circle cx="222" cy="175" r="4" fill="#ffffff"/>
-      <ellipse cx="178" cy="175" rx="10" ry="5" fill="none" stroke="#00f3ff" stroke-width="1.5" stroke-dasharray="2 3"/>
-      <ellipse cx="222" cy="175" rx="10" ry="5" fill="none" stroke="#00f3ff" stroke-width="1.5" stroke-dasharray="2 3"/>
+      <!-- Inner Meridian Dot Curve -->
+      <path d="M 0 -110 C 24 -103, 34 -55, 29 0 C 24 40, 13 62, 0 65 C -13 62, -24 40, -29 0 C -34 -55, -24 -103, 0 -110 Z" transform="translate(0, 195)" fill="none" stroke="#00f3ff" stroke-width="2.5" stroke-dasharray="1 8" stroke-linecap="round"/>
 
-      <!-- Nose Bridge & Mouth Dots -->
-      <polyline points="200,175 196,208 204,208" fill="none" stroke="#00f3ff" stroke-width="2" stroke-dasharray="2 4"/>
-      <line x1="184" y1="234" x2="216" y2="234" stroke="#00f3ff" stroke-width="2.5" stroke-dasharray="2 4"/>
+      <!-- Center Vertical Axis Dots -->
+      <line x1="0" y1="88" x2="0" y2="300" stroke="#00f3ff" stroke-width="2.5" stroke-dasharray="1 7" stroke-linecap="round"/>
+
+      <!-- Holographic Eyes -->
+      <circle cx="-22" cy="170" r="4" fill="#ffffff"/>
+      <circle cx="22" cy="170" r="4" fill="#ffffff"/>
+      <ellipse cx="-22" cy="170" rx="11" ry="5" fill="none" stroke="#00f3ff" stroke-width="2" stroke-dasharray="1 4" stroke-linecap="round"/>
+      <ellipse cx="22" cy="170" rx="11" ry="5" fill="none" stroke="#00f3ff" stroke-width="2" stroke-dasharray="1 4" stroke-linecap="round"/>
+
+      <!-- Nose & Mouth Dot Matrix -->
+      <polyline points="0,172 -4,206 4,206" fill="none" stroke="#00f3ff" stroke-width="2.2" stroke-dasharray="1 4" stroke-linecap="round"/>
+      <line x1="-16" y1="234" x2="16" y2="234" stroke="#00f3ff" stroke-width="2.8" stroke-dasharray="1 4" stroke-linecap="round"/>
     </g>
   </g>
 
-  <!-- Scanning Laser Line -->
-  <line x1="70" y1="120" x2="330" y2="120" stroke="#00f3ff" stroke-width="1.5" opacity="0.7">
-    <animate attributeName="y1" values="95;290;95" dur="4s" repeatCount="indefinite"/>
-    <animate attributeName="y2" values="95;290;95" dur="4s" repeatCount="indefinite"/>
-    <animate attributeName="opacity" values="0.1;0.8;0.1" dur="4s" repeatCount="indefinite"/>
+  <!-- Vertical Biometric Scanner Sweep -->
+  <line x1="85" y1="90" x2="315" y2="90" stroke="#00f3ff" stroke-width="1.5" opacity="0.75">
+    <animate attributeName="y1" values="90;302;90" dur="4.5s" repeatCount="indefinite"/>
+    <animate attributeName="y2" values="90;302;90" dur="4.5s" repeatCount="indefinite"/>
+    <animate attributeName="opacity" values="0.15;0.85;0.15" dur="4.5s" repeatCount="indefinite"/>
   </line>
 
-  <!-- HUD Corner Brackets & Label -->
-  <g stroke="#00f3ff" stroke-width="2" fill="none" opacity="0.8">
+  <!-- HUD Corner Brackets -->
+  <g stroke="#00f3ff" stroke-width="2" fill="none" opacity="0.85">
     <polyline points="20,45 20,20 45,20"/>
     <polyline points="355,20 380,20 380,45"/>
     <polyline points="20,355 20,380 45,380"/>
     <polyline points="355,380 380,380 380,355"/>
   </g>
-  <text x="200" y="345" font-family="monospace" font-size="13" fill="#00f3ff" text-anchor="middle" letter-spacing="3">SYS // HACKAERXWHITE</text>
-  <text x="200" y="365" font-family="monospace" font-size="10" fill="#0088ff" text-anchor="middle" letter-spacing="2">AI CORE ONLINE</text>
+
+  <!-- System Status Footer -->
+  <text x="200" y="348" font-family="monospace" font-size="13" font-weight="bold" fill="#00f3ff" text-anchor="middle" letter-spacing="3">SYS // HACKAERXWHITE</text>
+  <text x="200" y="368" font-family="monospace" font-size="10" fill="#0088ff" text-anchor="middle" letter-spacing="2">NEURAL INTERFACE ACTIVE</text>
 </svg>
