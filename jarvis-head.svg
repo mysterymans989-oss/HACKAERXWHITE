@@ -1,4 +1,40 @@
 <svg xmlns="http://w3.org" viewBox="0 0 400 400" width="320" height="320">
+  <style>
+    @keyframes spinCW {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    @keyframes spinCCW {
+      from { transform: rotate(360deg); }
+      to { transform: rotate(0deg); }
+    }
+    @keyframes headRotate3D {
+      0% { transform: translate(200px, 0px) scaleX(1); }
+      25% { transform: translate(200px, 0px) scaleX(0.08); }
+      50% { transform: translate(200px, 0px) scaleX(-1); }
+      75% { transform: translate(200px, 0px) scaleX(-0.08); }
+      100% { transform: translate(200px, 0px) scaleX(1); }
+    }
+    @keyframes scanLine {
+      0%, 100% { transform: translateY(90px); opacity: 0.2; }
+      50% { transform: translateY(295px); opacity: 0.9; }
+    }
+    .ring-cw {
+      transform-origin: 200px 200px;
+      animation: spinCW 18s linear infinite;
+    }
+    .ring-ccw {
+      transform-origin: 200px 200px;
+      animation: spinCCW 12s linear infinite;
+    }
+    .head-spin {
+      animation: headRotate3D 6s ease-in-out infinite;
+    }
+    .scanner {
+      animation: scanLine 4s ease-in-out infinite;
+    }
+  </style>
+
   <defs>
     <radialGradient id="jarvisGlow" cx="50%" cy="50%" r="50%">
       <stop offset="0%" stop-color="#00f3ff" stop-opacity="0.25"/>
@@ -7,80 +43,51 @@
     </radialGradient>
   </defs>
 
-  <!-- Dark Cyberpunk Canvas -->
+  <!-- Background -->
   <rect width="400" height="400" rx="24" fill="#0d1117"/>
   <circle cx="200" cy="200" r="185" fill="url(#jarvisGlow)"/>
 
   <!-- Outer Rotating HUD Rings -->
   <g fill="none">
-    <circle cx="200" cy="200" r="172" stroke="#00f3ff" stroke-width="1.5" stroke-dasharray="14 8 3 8" opacity="0.7">
-      <animateTransform attributeName="transform" type="rotate" from="0 200 200" to="360 200 200" dur="20s" repeatCount="indefinite"/>
-    </circle>
-    <circle cx="200" cy="200" r="158" stroke="#0088ff" stroke-width="2.5" stroke-dasharray="45 18 8 18" opacity="0.6">
-      <animateTransform attributeName="transform" type="rotate" from="360 200 200" to="0 200 200" dur="14s" repeatCount="indefinite"/>
-    </circle>
-    <circle cx="200" cy="200" r="144" stroke="#00f3ff" stroke-width="2" stroke-dasharray="2 8" opacity="0.85">
-      <animateTransform attributeName="transform" type="rotate" from="0 200 200" to="360 200 200" dur="30s" repeatCount="indefinite"/>
-    </circle>
+    <circle class="ring-cw" cx="200" cy="200" r="172" stroke="#00f3ff" stroke-width="1.5" stroke-dasharray="14 8 3 8" opacity="0.7"/>
+    <circle class="ring-ccw" cx="200" cy="200" r="158" stroke="#0088ff" stroke-width="2.5" stroke-dasharray="45 18 8 18" opacity="0.6"/>
+    <circle class="ring-cw" cx="200" cy="200" r="144" stroke="#00f3ff" stroke-width="2" stroke-dasharray="2 8" opacity="0.85"/>
   </g>
 
-  <!-- Stationary 3D Dot-Matrix Horizontal Contours (Cranium to Neck) -->
+  <!-- 3D Dot-Matrix Horizontal Contours -->
   <g fill="none" stroke-linecap="round">
-    <!-- Top Crown -->
     <ellipse cx="200" cy="96" rx="24" ry="6" stroke="#00f3ff" stroke-width="2.5" stroke-dasharray="1 7" opacity="0.7"/>
     <ellipse cx="200" cy="110" rx="42" ry="10" stroke="#00f3ff" stroke-width="2.8" stroke-dasharray="1 8" opacity="0.8"/>
-    <!-- Forehead -->
     <ellipse cx="200" cy="128" rx="54" ry="13" stroke="#00f3ff" stroke-width="3" stroke-dasharray="1 8" opacity="0.9"/>
-    <!-- Brow Ridge -->
     <ellipse cx="200" cy="148" rx="60" ry="14" stroke="#00f3ff" stroke-width="3.2" stroke-dasharray="1 8"/>
-    <!-- Eye Socket Level -->
     <ellipse cx="200" cy="170" rx="60" ry="14" stroke="#00f3ff" stroke-width="3.2" stroke-dasharray="1 8"/>
-    <!-- Cheekbones -->
     <ellipse cx="200" cy="192" rx="55" ry="13" stroke="#00f3ff" stroke-width="3" stroke-dasharray="1 8" opacity="0.95"/>
-    <!-- Mid-Face / Nose Base -->
     <ellipse cx="200" cy="214" rx="47" ry="11" stroke="#00f3ff" stroke-width="2.8" stroke-dasharray="1 8" opacity="0.9"/>
-    <!-- Mouth / Jawline -->
     <ellipse cx="200" cy="236" rx="38" ry="9" stroke="#00f3ff" stroke-width="2.6" stroke-dasharray="1 7" opacity="0.85"/>
-    <!-- Chin -->
     <ellipse cx="200" cy="256" rx="24" ry="6" stroke="#00f3ff" stroke-width="2.5" stroke-dasharray="1 6" opacity="0.8"/>
-    <!-- Neck Base -->
     <ellipse cx="200" cy="282" rx="30" ry="7" stroke="#0088ff" stroke-width="2.5" stroke-dasharray="1 7" opacity="0.75"/>
     <ellipse cx="200" cy="298" rx="36" ry="8" stroke="#0088ff" stroke-width="2.5" stroke-dasharray="1 7" opacity="0.6"/>
   </g>
 
-  <!-- 3D Rotating Vertical Dot Meridians & Holographic Face -->
-  <g>
-    <animateTransform attributeName="transform" type="translate" values="200 0; 200 0; 200 0; 200 0; 200 0" dur="6s" repeatCount="indefinite"/>
-    <g>
-      <animateTransform attributeName="transform" type="scale" values="1 1; 0.08 1; -1 1; -0.08 1; 1 1" keyTimes="0; 0.25; 0.5; 0.75; 1" dur="6s" repeatCount="indefinite"/>
+  <!-- 3D Rotating Vertical Dot Meridians & Face -->
+  <g class="head-spin">
+    <path d="M 0 -110 C 44 -105, 62 -55, 56 0 C 50 40, 26 62, 0 65 C -26 62, -50 40, -56 0 C -62 -55, -44 -105, 0 -110 Z" transform="translate(0, 195)" fill="none" stroke="#00f3ff" stroke-width="3" stroke-dasharray="1 8" stroke-linecap="round"/>
+    <path d="M 0 -110 C 24 -103, 34 -55, 29 0 C 24 40, 13 62, 0 65 C -13 62, -24 40, -29 0 C -34 -55, -24 -103, 0 -110 Z" transform="translate(0, 195)" fill="none" stroke="#00f3ff" stroke-width="2.5" stroke-dasharray="1 8" stroke-linecap="round"/>
+    <line x1="0" y1="88" x2="0" y2="300" stroke="#00f3ff" stroke-width="2.5" stroke-dasharray="1 7" stroke-linecap="round"/>
 
-      <!-- Outer Head Dot Silhouette -->
-      <path d="M 0 -110 C 44 -105, 62 -55, 56 0 C 50 40, 26 62, 0 65 C -26 62, -50 40, -56 0 C -62 -55, -44 -105, 0 -110 Z" transform="translate(0, 195)" fill="none" stroke="#00f3ff" stroke-width="3" stroke-dasharray="1 8" stroke-linecap="round"/>
+    <!-- Glowing Eyes -->
+    <circle cx="-22" cy="170" r="4" fill="#ffffff"/>
+    <circle cx="22" cy="170" r="4" fill="#ffffff"/>
+    <ellipse cx="-22" cy="170" rx="11" ry="5" fill="none" stroke="#00f3ff" stroke-width="2" stroke-dasharray="1 4" stroke-linecap="round"/>
+    <ellipse cx="22" cy="170" rx="11" ry="5" fill="none" stroke="#00f3ff" stroke-width="2" stroke-dasharray="1 4" stroke-linecap="round"/>
 
-      <!-- Inner Meridian Dot Curve -->
-      <path d="M 0 -110 C 24 -103, 34 -55, 29 0 C 24 40, 13 62, 0 65 C -13 62, -24 40, -29 0 C -34 -55, -24 -103, 0 -110 Z" transform="translate(0, 195)" fill="none" stroke="#00f3ff" stroke-width="2.5" stroke-dasharray="1 8" stroke-linecap="round"/>
-
-      <!-- Center Vertical Axis Dots -->
-      <line x1="0" y1="88" x2="0" y2="300" stroke="#00f3ff" stroke-width="2.5" stroke-dasharray="1 7" stroke-linecap="round"/>
-
-      <!-- Holographic Eyes -->
-      <circle cx="-22" cy="170" r="4" fill="#ffffff"/>
-      <circle cx="22" cy="170" r="4" fill="#ffffff"/>
-      <ellipse cx="-22" cy="170" rx="11" ry="5" fill="none" stroke="#00f3ff" stroke-width="2" stroke-dasharray="1 4" stroke-linecap="round"/>
-      <ellipse cx="22" cy="170" rx="11" ry="5" fill="none" stroke="#00f3ff" stroke-width="2" stroke-dasharray="1 4" stroke-linecap="round"/>
-
-      <!-- Nose & Mouth Dot Matrix -->
-      <polyline points="0,172 -4,206 4,206" fill="none" stroke="#00f3ff" stroke-width="2.2" stroke-dasharray="1 4" stroke-linecap="round"/>
-      <line x1="-16" y1="234" x2="16" y2="234" stroke="#00f3ff" stroke-width="2.8" stroke-dasharray="1 4" stroke-linecap="round"/>
-    </g>
+    <!-- Nose & Mouth Dot Matrix -->
+    <polyline points="0,172 -4,206 4,206" fill="none" stroke="#00f3ff" stroke-width="2.2" stroke-dasharray="1 4" stroke-linecap="round"/>
+    <line x1="-16" y1="234" x2="16" y2="234" stroke="#00f3ff" stroke-width="2.8" stroke-dasharray="1 4" stroke-linecap="round"/>
   </g>
 
-  <!-- Vertical Biometric Scanner Sweep -->
-  <line x1="85" y1="90" x2="315" y2="90" stroke="#00f3ff" stroke-width="1.5" opacity="0.75">
-    <animate attributeName="y1" values="90;302;90" dur="4.5s" repeatCount="indefinite"/>
-    <animate attributeName="y2" values="90;302;90" dur="4.5s" repeatCount="indefinite"/>
-    <animate attributeName="opacity" values="0.15;0.85;0.15" dur="4.5s" repeatCount="indefinite"/>
-  </line>
+  <!-- Scanner Sweep -->
+  <line class="scanner" x1="85" y1="0" x2="315" y2="0" stroke="#00f3ff" stroke-width="1.5"/>
 
   <!-- HUD Corner Brackets -->
   <g stroke="#00f3ff" stroke-width="2" fill="none" opacity="0.85">
